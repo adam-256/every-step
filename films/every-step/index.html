@@ -2219,13 +2219,18 @@ function drawDillo(t, D) {
   const dip = D.root * (0.05 + 0.025 * Math.sin(t * 8.5)), sway = 0.02 * Math.sin(t * 2.3) * D.root;
   const head = [W3(0.19, 0, 0.11), W3(0.26, sway * 0.5, 0.09 - dip * 0.4), W3(0.33, sway, 0.06 - dip * 0.8), W3(0.38, sway * 1.2, 0.04 - dip)];
   const headP = tubePath(head, [0.045, 0.04, 0.022, 0.012]);
-  put(headP, DILLO_INK);
+  const cw0 = clamp(CAM.f * 0.008 / d0, 1, 5);
+  for (const n of PL) strokeOn(n, headP, cw0 * 2, 1, 'destination-out');
+  strokeOn('indigo', headP, cw0 * 2, 0.7); strokeOn('pink', headP, cw0 * 2, 0.35); strokeOn('yellow', headP, cw0 * 2, 0.35);
+  put(headP, { yellow: 0.4, pink: 0.3, green: 0.03, indigo: 0.46 });
   // ears
   const ears = new Path2D();
   for (const sd of [1, -1]) { const c = P2(...W3(0.235, sd * 0.03, 0.15 - dip * 0.3)); const r = CAM.f * 0.022 / d0; ears.moveTo(c[0] + r, c[1]); ears.ellipse(c[0], c[1], r, r * 1.4, Math.atan2(c[1] - P2(...W3(0.2, 0, 0.1))[1], 1), 0, TAU); }
   put(ears, DILLO_DARK);
   // shell silhouette, then darker skirt and band lines, lit spine
   const shell = poly(hull(secs.flat()));
+  for (const n of PL) strokeOn(n, shell, cw0 * 2, 1, 'destination-out');      // a fine dark contour, like the boots'
+  strokeOn('indigo', shell, cw0 * 2, 0.72); strokeOn('pink', shell, cw0 * 2, 0.36); strokeOn('yellow', shell, cw0 * 2, 0.36);
   put(shell, DILLO_INK);
   const bands = new Path2D();
   for (const u of [-0.06, -0.04, -0.02, 0.0, 0.02, 0.04, 0.06, 0.08]) {
@@ -2296,7 +2301,7 @@ const LOOK = trackN([
   [76, [1, 0.0, -0.24]], [84.6, [1, 0.04, -0.19]], [89.2, [1, TURN, -0.07]], [DUR, [1, TURN, -0.07]],
 ]);
 const FOCAL = track([[0, 1080], [8, 1040], [13, 860], [30, 860], [33.5, 1000], [39.6, 1000], [42, 880], [49, 880], [50.5, 1180],
-  [57.6, 1250], [61, 640], [62.2, 700], [63.6, 1750], [66.4, 1700], [68.5, 820], [76, 760], [84, 700], [DUR, 700]]);
+  [57.6, 1250], [61, 640], [62.2, 700], [64.0, 2150], [66.4, 2050], [68.5, 820], [76, 760], [84, 700], [DUR, 700]]);
 // how far the head leans out over the feet beyond the usual (the pool)
 const LEAN = track([[32, 0], [34, 0.3], [39.4, 0.3], [41.2, 0]]);
 function fixTarget(t) {

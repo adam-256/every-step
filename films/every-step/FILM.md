@@ -190,7 +190,128 @@ frame, not against photographs.
   (fallback: drop labels and secondary layers); 120 s feeling long (fallback: shorten walking
   between events rather than events).
 
-## Remaining work
+## Hardest frame: what was proved
 
-Everything below this line is filled in as the film is built: verification, score, measured
-review, what was and was not looked at or heard, and the film's weakest moments.
+Proved first, at 1:1 on native 1080 PNGs, before any other passage was built (sheets `p2`–`p7`):
+boots read as boots from above (toe, pale laces knocked through, collar, sole edge, trouser hem);
+the plates read as grey-brown domed polygons with dark grooves; lichen as pale lobed rosettes;
+the step light as a soft sole-shaped glow on bare rock. Two faults were found and fixed there:
+the knee projected over the toe and hid the boot (straighter legs, later landing, the head
+leaning out over the feet), and early footholds landed on lichen (the planner's cost was
+inverted for map lichen, and the route now thins crust near itself). A 0–6 s gait MP4 was read
+at 1:1: planted feet stay fixed in world space while the body moves.
+
+## Score
+
+Direction: an original score in the spirit, not the material, of the walker's theme song: slow
+piano chords, an organ pedal, a wordless sung line (here a recorded violin) that rises at the
+moment fear lets go, and calm after. No melody, harmony or recording from that song is used.
+
+- Mode and grid: D major (D, Bm, G, A, with D/F♯, Em, a wide G and a high D). No metre: the
+  tempo is the walker's gait, a chord on every second planned footfall (about one per 2.1 s),
+  read from `FEET`, so retiming the walk retimes the music.
+- Rests: the piano stops walking whenever the gaze lifts (`LOOK`), so the glade's wind and
+  needle hiss take the look-ups; a three-note motif (lifted, lowered, placed) sounds on three of
+  them. The pool has its own held chords and three glass glints for the reflection.
+- The well (49–57.7) has no melody: two dry-leaf rustles from the right, a low cello pedal, a
+  heartbeat, the armadillo's rooting (panned from where it is in frame, quieted in the well).
+- The breath (57.7): an in-breath swell, a held top (the cello carries it), the out-breath, then
+  a G chord and the violin's first note as the well opens.
+- The turn (89.2): cellos swell into a high D chord as the walker faces the sun; each replayed
+  light gets a glint rising through the pentatonic scale, panned where it lights. Coyotes, one
+  then answers, from 90.6 into the red.
+- Closing (95.6–120): the cadence G to D held through the red; in the section Bm, G and D rolled
+  slowly over two cellos, star glints, a 2.4 s fade at the end.
+- Mix: piano and organ on the bed bus, violin and foley forward; pan by screen x for the
+  armadillo and replay glints, bass centred; a seeded room. The two layers above 4 kHz are
+  pine-needle hiss and the leaf crackles.
+
+| Mark (s) | Event | What sounds | Onset | Peak |
+|---|---|---|---|---|
+| 2.18 | first footfall (`FEET[2].tLand`) | sole contact + the first chord's bass | −4 ms | +106 ms |
+| 49.0 | the rustle | dry-leaf crackle, right | +70 ms | +115 ms |
+| 57.7 | the breath | in-breath swell (no attack by design) | none | +270 ms |
+| 89.2 | the turn to the sun | high D chord over the cello swell | +5 ms | +245 ms |
+| 98.2 | eyes closed | a D chord rolled slowly under the held G (no sharp attack by design) | none | +15 ms |
+
+Measured (Firefox, `audio.mjs --engine firefox --twice --ffmpeg`): **I −16.2 LUFS, LRA 7.3 LU,
+TP −1.0 dBTP, clipped 0, firefox byte-identical**, length exact (120.000 s, 48 kHz stereo);
+ffmpeg ebur128 agrees (I −16.2, peak −1.0). Bands: sub 3%, low 40%, low-mid 48%, mid 6%, high
+2%, air 0.3%. No valleys. Discontinuities at 49.08–49.80 s are the designed leaf crackles.
+
+Fixes made from the meters: the first master was 2.2 LU under target because block chords
+peaked at 17.6, 30.1, 68.8 and 89.5 s; chords are now rolled with a lighter bass and phrase
+accent, and the level reached target without moving the ceiling. A 107.3 s valley (−11 dB) was
+the cello's own slow recorded onset at each bow change; continuation bows now enter 1.0–1.3 s
+into the recording. The 59 s valley at the top of the breath is now carried by the cello pedal.
+There was no energy above 4 kHz until the needle hiss replaced a kit air layer whose noise was
+already low-passed below its high-pass.
+
+**Nothing in this score was heard.** This session has no audio output; only meters, the
+spectrogram and the sheet were read. Listen first at: 2.2 s (does the first step's chord land
+with the boot), 49–62 s (the heartbeat and breath are synthesised and may sound artificial),
+59–75 s (the violin line: transposed recordings may sound thin), 89–103 s (the turn and the
+synthesised coyotes, the riskiest sounds in the film), and 103–120 s (the ending and fade).
+
+## Verification
+
+- `verify.mjs` passes in Chromium and Firefox across the real duration (11 times including both
+  sides of the lids' switch and the section): seek is pure in t.
+- Internal switches probed at t ± 0.1 ms (pixels changing by more than 32): lids → red at 98.2
+  was a 21% pop (the lids left gaps at the frame edges and changed ink at the switch); fixed to
+  7 px. Red → section at 103.2 and the section's zoom keys change 0–25 px. The legs gate (legs
+  drawn only with the gaze lowered) changes the same 1–2% as control times beside it, which is
+  ordinary halftone change under a moving camera, so the legs are already out of frame when it
+  flips.
+- {{MP4}}
+
+## Review: what was looked at
+
+- Shot sheet from `review.mjs` (nine shots at their read times and boundaries), strips every
+  0.5–2 s through each passage while building (sheets `s1`–`s8`), and 1:1 native PNGs at: the
+  first step (2.4), the pool (36.5), the armadillo (64.5), the edge (84), the turn (91.6), the
+  lids (96–98.4), the section (104–120, every 2 s) and a 1:1 crop of the coiled snake (107).
+- Defects found that way and fixed: a smooth U-shaped notch in the treeline at the turn read as
+  a green arch (now a ragged opening); the hollow read as more glade (now shaded crowns under
+  the bluff's shadow) and the walker's shadow floated over it (now ends at the lip); the final
+  section was 70% empty ochre with a 100 px snake and its surface edge-on (now a block diagram
+  with a top face); rosettes on the top face flooded into one mint polygon (`Path2D.ellipse`
+  without `moveTo`; the armadillo's ears had the same join); the coiled snake read as a heap
+  of coins (round caps on tube chunks); the armadillo was small, pale, off-centre and headless
+  at 1:1 (now framed by its own position, a longer focal, a darker head and a fine contour).
+- {{REVIEW_MP4}}
+
+## Not checked
+
+- The film was never watched at playback speed by a person or by me in real time; motion was
+  judged from strips, frame-difference measures and the pop scan, not by watching.
+- The score was never heard (above). The in-page player's audio sync was not exercised in a live
+  browser with sound.
+- Not checked: Chromium export, high-DPR screens, phones, or the page's controls beyond the
+  harness.
+- Species and geology were drawn from the sources in *Subject references* and general knowledge,
+  not compared against photographs of a timber rattlesnake or a nine-banded armadillo; the AGS
+  PDF itself could not be opened from this session.
+
+## Weakest moments
+
+1. **The armadillo (62–66 s).** At 1:1 it now reads (contoured banded shell, pointed snout
+   rooting, tapering tail, about 200 px across at a long focal of 2150), but it is held at a
+   respectful 3.2 m, so it is never large; the gaze zooms 3× in 1.8 s to find it, a move judged
+   only from strips; and the oak leaves around it still read as orange slivers.
+2. **The hollow at the edge (76–89 s).** It reads as depth now, but at thumbnail size the
+   blue-green shade with a lighter band beyond can pass for a lake; no cliff face is ever seen.
+3. **Unheard sound.** The coyotes, heartbeat and breath are synthesised and may be the least
+   convincing part of the film; the walking chords, one every two steps for most of 45 s, may
+   feel mechanical.
+4. **The section's lower third (110–120 s)** is plain sandstone beds; the payoff sits in the
+   upper two-thirds, and the snake at the final width is about 150 px.
+5. **Pines** throughout are spiky-ball crowns on straight trunks, closer to a pattern than to the
+   photographed shortleaf pines.
+
+## The off-trail question
+
+The request was an *off-trail* walk; the guide also says to stay on trail in popular areas, and
+no Petit Jean rule permitting off-trail travel on the glades was found. The film keeps to the
+guide's durable-surface rule (bare rock only, never lichen, moss, soil or pools) and shows that
+choice at every step. It should not be read as a claim that leaving the trail there is allowed.
