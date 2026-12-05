@@ -1,6 +1,6 @@
 # Every Step
 
-120 seconds, 1080 × 1080, 30 fps, scored. Authoritative source: `index.html` (once built).
+120 seconds, 1080 × 1080, 30 fps, scored. Authoritative source: `index.html`.
 Adapted from the guide *Every Step: Conscientious Hiking in the American West* (Adam Davidson,
 5 Dec 2026) and the photographs taken on the same day on the Seven Hollows glades of Petit Jean
 State Park, Arkansas. Built with the riso-windowseat kit (upstream commit `765630967e49`).
@@ -25,9 +25,10 @@ Ending, and why it belongs to this subject: at the hollow's edge the sun is low,
 turns back (turnaround time) and faces the light over the glade they crossed. The route lights up
 once in memory and fades: on rock, a careful walk leaves nothing. The walker closes their eyes to
 listen to coyotes; light through the eyelids becomes the dusk sky of a *true slice* of the place,
-a natural-history section through the glade: lichen on the surface, the armadillo going into its
-burrow among pine roots, and in the rock beneath the crack that frightened us, a timber
-rattlesnake asleep through the winter. The fear is answered by knowing, not by avoidance: *there
+a block cut out of the glade: on its top face the lichen and moss and the walk's own steps, lit
+on the bare rock between them; on its cut face the sandstone beds, the armadillo going into its
+burrow under a pine, and in a pocket beneath the crack that frightened us, a timber rattlesnake
+asleep through the winter, directly under the line of steps. The fear is answered by knowing, not by avoidance: *there
 are serpents*, they sleep in the rock in December, and we stepped on rock, not into the crack.
 
 Working title: **Every Step**. Transformation: fear → care. Token: the patch of light where a step
@@ -49,14 +50,15 @@ frame is, and where the light of a planned step falls.
 
 | t (s) | Passage | Action | What changes |
 |---|---|---|---|
-| 0–9 | The question | Looking straight down at the edge of the pine-duff trail and the glade. The right boot hovers; a sole-shaped light settles on bare rock between two lichen rosettes; the boot comes down flat inside it (2.2 s). The left boot follows. | The walker leaves the duff for bare rock. |
-| 9–30 | Three steps ahead | The gaze lifts to the glade: turtle-rock plates, lichen, moss, bunchgrass, shortleaf pines, a scarlet sweetgum sapling. Lights settle three steps ahead on bare rock, routing round every rosette and cushion; the gaze drops and the boots walk into them. Long afternoon shadow of the walker ahead-right. | The rhythm is learned: look, place, step. |
-| 30–46 | The pool | The route bends round a shallow pool in a slickrock bowl. The walker stops at the rim, toe short of the water, and looks down: sky, a pine tip and the walker's own dark head mirrored; a floating sweetgum leaf; a breeze ripples it. | The walker sees themself as one organism in the system. |
-| 46–58 | The rustle | On a ledge by a deep crack with oak leaves caught in it, dry leaves rustle off to the side. The gaze snaps to the crack and the frame closes into a dark well round it; colour drains; held breath. The rustle comes again, from outside the well. | Fear: attention shrinks to one dark hole. |
-| 58–76 | Care widens | A breath. The well opens past the frame and the view widens beyond its earlier field. To the right, a nine-banded armadillo noses through the oak leaves by a pine, walks a few steps, keeps rooting. The walker stays still; the next lights arc wide of both the armadillo and the crack. | Care: the same place, seen whole. The cause of the sound is found in the world. |
-| 76–96 | The edge | Golden light. The walker crosses the last of the glade and stops well back from the bluff over the hollow: far canyon wall, layered sandstone, pines below in blue shade. The sun is low: the walker turns round (turnaround time) to face it. The glade is backlit; the route lights up once, step by step, and fades. Coyotes begin, far off. | The trace is shown and withdrawn: on rock, nothing remains. |
-| 96–104 | Listening | Eyes close against the sun: lids meet, the frame is the warm red of light through eyelids, coyotes sing. | Sight hands over to hearing; a uniform field covers the switch. |
-| 104–120 | A true slice | The red cools into a dusk sky over a cut-away section of the glade, framed first on the crack: below it, in a pocket of rock, a coiled timber rattlesnake asleep. The view widens to the whole slice: the pool, lichen crusts, the armadillo going into its burrow among pine roots, bedding in the sandstone, first stars. Hold. | The well that frightened us, shown whole. |
+| 0–9 | The question | Looking straight down at the edge of the pine-duff trail and the glade. The right boot hovers; a sole-shaped light settles on bare rock between lichen rosettes; the boot comes down flat inside it (2.18 s). The left boot follows. | The walker leaves the duff for bare rock. |
+| 9–30 | Three steps ahead | The gaze lifts twice to the glade (9.6–16.8, 22.2–27.2): turtle-rock plates, lichen, moss, bunchgrass, shortleaf pines, a scarlet sweetgum sapling. Lights settle three steps ahead on bare rock, routing round every rosette and cushion; the gaze drops and the boots walk into them. | The rhythm is learned: look, place, step. |
+| 30–46 | The pool | The route bends round a shallow pool. The walker stops at the rim (32.5–41), leans out and looks down: sky, a pine and the walker's own dark head and shoulders mirrored; a breeze ripples it (35.6). | The walker sees themself as one organism in the system. |
+| 46–57.7 | The rustle | Stopped on a ledge by a deep crack with oak leaves caught in it (from 49), dry leaves rustle off to the right. The gaze snaps to the crack and the frame closes into a dark well round it; colour drains; held breath and a heartbeat. The rustle comes again (53.6). | Fear: attention shrinks to one dark hole. |
+| 57.7–68 | Care widens | A breath (57.7). The well opens past the frame and the view widens beyond its earlier field (focal 640). To the right a nine-banded armadillo roots through the oak leaves by a pine (62.4–66.4) and wanders off; the walker stays still, then walks on wide of it. | Care: the same place, seen whole. The cause of the sound is found in the world. |
+| 68–89.2 | The edge | Golden light. The walker crosses the last of the glade and stops well back from the bluff over the hollow (82.5): far canyon wall, pines below in blue shade. | The edge is respected; turnaround time. |
+| 89.2–95.6 | The turn | The walker turns to face the low sun over the glade they crossed. The route lights up once, step by step, and fades. Coyotes begin, far off. | The trace is shown and withdrawn: on rock, nothing remains. |
+| 95.6–103.2 | Listening | Eyes close against the sun: lids meet (98.2), the frame is the warm red of light through eyelids with the sun's afterimage drifting; coyotes answer one another. | Sight hands over to hearing; a uniform field covers the switch. |
+| 103.2–120 | A true slice | The red lifts off a dusk block of the glade, framed first on the den: a coiled timber rattlesnake asleep in a pocket of rock below the crack. The view pulls out (106.8–114.8): the top face with lichen, moss, plates and the walk's own soles of light directly above the den; the sandstone beds and joints; the armadillo walking in and down its burrow to a chamber under a pine; first stars. Hold. | The well that frightened us, shown whole, and asleep. |
 
 `__riso.shots` in the source is authoritative for these times once built.
 
@@ -64,15 +66,21 @@ frame is, and where the light of a planned step falls.
 
 - Inks (4): **yellow**, **fluorescent pink**, **green**, **indigo**. No orange or blue plate.
   Screens: yellow 0°, green 14° (4:1), indigo 45° (1:1), pink 76° (1:4); four distinct angles.
-  - Sandstone: pink + indigo + a little yellow, a warm mauve-brown like the photographed rock; dome
-    shading per plate, darker grooves between plates, darkest in cracks.
+  - Sandstone: yellow + indigo greys with a little pink rust (`RK_D` Y .46 P .16 G .02 I .74,
+    `RK_L` Y .14 P .04 I .20, blended per plate by albedo), the grey-brown of the photographed
+    rock rather than the mauve first planned, which read as pink stone; dome shading per plate,
+    darker grooves between plates, darkest in cracks. In the section the cut face is the buff
+    sandstone inside the grey weathered skin.
   - Lichen (the brightest thing on the ground, as in the photos): rock knocked out, pale green
     screen; yellow-green map lichen is yellow + green; reindeer-lichen tufts nearly paper.
   - Moss: green + indigo (dark), with green + yellow tips where lit.
   - Dry bunchgrass: yellow + pink at low coverage; stems pink.
   - Sky: indigo at low coverage (periwinkle); low sun: yellow + pink.
   - Pines: green + indigo, lit tufts green + yellow. Sweetgum leaves: pink + yellow (scarlet).
-  - Boots: indigo + pink + green overprint (no black ink). Trousers: pale indigo screen.
+  - Boots: a four-ink overprint (`BOOT_INK` Y .50 P .36 G .14 I .84; soles lighter), no black
+    ink, laces knocked out pale. Trousers: pale grey (`PANT_INK` Y .16 P .06 G .03 I .30).
+  - Armadillo: yellow + pink + indigo tan-grey (`DILLO_INK`), bands and ears darker overprint.
+  - Snake: yellow body with indigo + pink crossbands, overprinted black-brown tail.
   - Darks are overprints only. Bright subjects on dark ground are knocked out first.
 - Shot sizes come from gaze: feet (straight down, ~1.3 m of ground across the frame), mid
   (pitch −30°, the glade to the treeline), wide (the hollow), macro (the pool), then the section.
@@ -98,8 +106,8 @@ frame is, and where the light of a planned step falls.
   sweetgum, bunchgrass (blades with sway), oak leaves, armadillo, lights, shadows, legs and boots.
 - Live-plate compositor copied from `films/window-seat` (`compose`, `put`, `add`, `knock`,
   `putM`), four plates.
-- Section: baked plates for rock and sky, live snake breathing, armadillo, stars, light fading;
-  a slow zoom out by vector reprojection.
+- Section: drawn live per frame as vectors in metres (`drawSection`, `drawSectionTop`), a block
+  diagram whose top face slants back 1.35 m; zoom is reprojection, never bitmap scaling.
 
 ## Hardest frame, and how it will be proved
 

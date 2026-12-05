@@ -1679,12 +1679,18 @@ function shadeHollow(dx, dy, dz) {
   const tc = (CANOPY - CAM.ey) / dy;
   const zc = CAM.ez + dz * tc;
   if (zc < FAR || dz <= 0) {
+    // pine crowns seen from above as soft domes (no plate-like crack lines); the bluff's own shadow
+    // lies across the floor (15 m of cliff under a low sun), with a ragged sunlit band beyond it
     const x = CAM.ex + dx * tc, z = zc;
     voro(x, z, 3.2, 41, 0.9);
-    const cx = x - VCX, cz = z - VCZ, cl = Math.hypot(cx, cz) + 1e-6, gap = 1 - sstep(0.05, 0.6, VE);
-    const lit = clamp(0.5 + 0.9 * (cx * SUN.hx + cz * SUN.hz) / 1.6, 0, 1) * (1 - gap), tone = h2(VID, 3);
-    haze(tc * Math.hypot(dx, dy, dz), 0.38 + 0.2 * lit + 0.12 * GOLD * lit, 0.03 + 0.12 * lit * GOLD + 0.08 * tone, 0.5 - 0.18 * lit,
-      0.6 - 0.36 * lit + 0.3 * gap + 0.1 * tone);
+    const cx = x - VCX, cz = z - VCZ, dome = sstep(0, 1.15, VE), tone = h2(VID, 3);
+    const side = clamp(0.5 + 0.9 * (-cx * SUN.hx - cz * SUN.hz) / 1.6, 0, 1);
+    const reach = (z - EDGE_Z(x)) * Math.max(0.05, Math.tan(SUN.el)) - 15 + 4 * (vn(x * 0.08 + 7, z * 0.08) - 0.5) + 2.5 * dome;
+    const sun = sstep(-0.5, 1.5, reach), foot = 1 - sstep(2, 14, z - EDGE_Z(x));
+    const lit = dome * (0.18 * side + sun * (0.35 + 0.65 * side));
+    const dark = (1 - dome) * 0.45 + foot * 0.3;
+    haze(tc * Math.hypot(dx, dy, dz), 0.24 + 0.34 * lit + 0.12 * GOLD * sun + 0.04 * tone, 0.02 + 0.1 * sun * GOLD * lit + 0.03 * tone,
+      0.46 - 0.1 * lit + 0.06 * tone, 0.6 - 0.36 * lit + 0.26 * dark);
     return;
   }
   const t = (FAR - CAM.ez) / dz, y = CAM.ey + dy * t, x = CAM.ex + dx * t;
@@ -1880,7 +1886,10 @@ function drawTorso(B) {
 /* Shadow of the walker on the ground: capsules projected along the sun. */
 function shadowPath(B, t) {
   const p = new Path2D(), k = 1 / Math.max(0.05, SUN.y);
-  const ground = (q) => P2(q[0] - SUN.x * q[1] * k, 0, q[2] - SUN.z * q[1] * k);
+  const ground = (q) => {                    // the shadow lies on the rock and breaks off at the bluff's lip
+    const gx = q[0] - SUN.x * q[1] * k, gz = q[2] - SUN.z * q[1] * k;
+    return P2(gx, 0, Math.min(gz, EDGE_Z(gx) - 0.03));
+  };
   const cap = (a, b, ra, rb) => {
     const pts = [];
     for (const [c, r] of [[a, ra], [b, rb]]) for (let i = 0; i < 10; i++) {
@@ -2317,21 +2326,25 @@ function lids(t) {
   const c = LID(t);
   if (c <= 0) return;
   // upper and lower lids close toward a line just below the centre; their edges are soft, warm and dark
-  const yU = lerp(-60, 560, c), yL = lerp(W + 60, 580, c), bow = 160 * (1 - c * 0.7);
+  const yU = lerp(-60, 615, c), yL = lerp(W + 60, 510, c), bow = 160 * (1 - c * 0.7);   // they overlap fully before c = 1
   const up = new Path2D(); up.moveTo(-10, -10); up.lineTo(W + 10, -10); up.lineTo(W + 10, yU - bow * 0.3); up.quadraticCurveTo(W / 2, yU + bow, -10, yU - bow * 0.3); up.closePath();
   const lo = new Path2D(); lo.moveTo(-10, W + 10); lo.lineTo(W + 10, W + 10); lo.lineTo(W + 10, yL + bow * 0.2); lo.quadraticCurveTo(W / 2, yL - bow * 0.6, -10, yL + bow * 0.2); lo.closePath();
-  const lid = { pink: 0.9, yellow: 0.6, green: 0.0, indigo: 0.3 + 0.2 * (1 - c) };
+  const lid = { pink: 0.86, yellow: 0.58, green: 0.0, indigo: 0.12 + 0.3 * (1 - c) };   // closes into the red field's own ink
   put(up, lid); put(lo, lid);
+  const v = c * c * c; if (v > 0.002) lidVignette(0.42 * v);
+}
+function lidVignette(a) {
+  const g = PG.indigo; g.save();
+  const gr = g.createRadialGradient(W / 2, W * 0.52, W * 0.25, W / 2, W * 0.52, W * 0.75);
+  gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,' + a + ')');
+  g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.fillStyle = gr; g.fillRect(0, 0, W, W); g.restore();
 }
 function redField(t) {
   // fully closed: the warm red of daylight through the lids, darker at the edges; the sun's afterimage drifts and fades
   const full = new Path2D(); full.rect(0, 0, W, W);
   put(full, { pink: 0.86, yellow: 0.58, indigo: 0.12 });
-  const g = PG.indigo; g.save();
-  const gr = g.createRadialGradient(W / 2, W * 0.52, W * 0.25, W / 2, W * 0.52, W * 0.75);
-  gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.42)');
-  g.globalCompositeOperation = 'source-over'; g.fillStyle = gr; g.fillRect(0, 0, W, W); g.restore();
-  const k = sstep(98, 99.2, t) * (1 - sstep(100.5, 103.2, t));
+  lidVignette(0.42);
+  const k = sstep(98.2, 99.4, t) * (1 - sstep(100.5, 103.2, t));
   if (k > 0.01) {
     const ax = W * 0.42 + 40 * Math.sin(t * 0.3), ay = W * 0.36 + 25 * Math.cos(t * 0.23), r = 70 + 12 * (t - 98);
     const spot = new Path2D(); spot.ellipse(ax, ay, r, r * 0.92, 0.3, 0, TAU);
@@ -2691,6 +2704,7 @@ function drawArt(t) {
   }
   // legs and boots, far leg first
   const legs = B.feet.map(F => ({ F, d: proj(F.x, 0.3, F.z) })).sort((a, b) => b.d - a.d);
+  // drawn only with the gaze lowered; by the time it lifts past this the legs are below the frame (pop-probed)
   if (G.pitch < -0.55) for (const { F } of legs) { drawBoot(F); drawLeg(B, F); }
   well(t);
   lids(t);
